@@ -1,0 +1,22 @@
+<header class="encabezado">
+  <a class="marca" href="/">
+    <img src="/img/marca.svg" alt="" width="44" height="44">
+    <span>Mercado artesanal</span>
+  </a>
+  <nav aria-label="Navegación principal">
+    <a href="/productos">Productos</a>
+    <% if (usuario) { %>
+      <a href="/productos/nuevo">Agregar producto</a>
+      <% } %>
+        <% if (usuario) { %>
+          <span>Sesión: <%= usuario.email %></span>
+          <form action="/auth/salir" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>"> <!-- agregado Unidad 15 -->
+            <button type="submit">Cerrar sesión</button>
+          </form>
+          <% } else { %>
+            <a href="/auth/registro">Crear cuenta</a>
+            <a href="/auth/login">Iniciar sesión</a>
+            <% } %>
+  </nav>
+</header>

@@ -1,0 +1,23 @@
+<section class="panel-formulario panel-autenticacion">
+    <p class="etiqueta">NUEVA CUENTA</p>
+    <h1>Crear cuenta</h1>
+    <% if (error) { %>
+        <p class="error" role="alert"><%= error %></p>
+    <% } %>
+    <form action="/auth/registro" method="post" class="formulario">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>"> <!-- agregado Unidad 15 -->
+        <div class="campo-autenticacion">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required maxlength="254" autocomplete="username"
+                value="<%= email %>">
+        </div>
+        <div class="campo-autenticacion">
+            <label for="clave">Contraseña</label>
+            <input id="clave" name="clave" type="password" required minlength="12" autocomplete="new-password">
+            <p class="ayuda-formulario">Usá al menos 12 caracteres. El servidor admite hasta 72 bytes; algunos
+                caracteres ocupan más de un byte.</p>
+        </div>
+        <button type="submit">Registrarme</button>
+    </form>
+    <p class="enlaces-autenticacion"><a href="/auth/login">Ya tengo cuenta</a></p>
+</section>

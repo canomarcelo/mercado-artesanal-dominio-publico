@@ -1,0 +1,23 @@
+<article class="detalle">
+  <p class="etiqueta"><%= producto.categoria %></p>
+  <h1><%= producto.nombre %></h1>
+  <p class="precio">$<%= producto.precio.toLocaleString("es-AR") %></p>
+
+  <% if (cotizacion.disponible) { %>
+  <p>Aprox. USD <%= cotizacion.precioUsd.toLocaleString("es-AR", { minimumFractionDigits: 2 }) %></p>
+  <p>Dólar oficial (venta): ARS <%= cotizacion.venta %> por USD.</p>
+  <p>Fuente: <%= cotizacion.fuente %>. Actualización: <%= cotizacion.fechaActualizacion %>.</p>
+  <% } else { %>
+  <p>Cotización en dólares no disponible. <%= cotizacion.mensaje %></p>
+  <% } %>
+
+  <p><%= producto.descripcion %></p>
+  <p>Disponibilidad: <%= producto.disponible ? "Disponible" : "No disponible" %></p>
+  <% if (usuario && usuario.id === producto.propietario) { %>
+    <p><a href="/productos/<%= producto.id %>/autor">Ver cuenta creadora</a></p>
+    <p><a class="boton" href="/productos/<%= producto.id %>/editar">Editar producto</a></p>
+    <p><a href="/productos/<%= producto.id %>/disponibilidad">Cambiar disponibilidad</a></p>
+    <p><a href="/productos/<%= producto.id %>/eliminar">Eliminar producto</a></p>
+    <% } %>
+      <a href="/productos">Volver al catálogo</a>
+</article>

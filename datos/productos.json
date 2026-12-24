@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "nombre": "Cuenco de cerámica",
+    "categoria": "Cerámica",
+    "precio": 18500,
+    "descripcion": "Pieza modelada y esmaltada a mano."
+  },
+  {
+    "id": 2,
+    "nombre": "Cuaderno cosido",
+    "categoria": "Papelería",
+    "precio": 9200,
+    "descripcion": "Cuaderno de tapa dura con encuadernación artesanal."
+  },
+  {
+    "id": 3,
+    "nombre": "Manta telar de lana",
+    "categoria": "Textil",
+    "precio": 45000,
+    "descripcion": "Tejida a mano en telar criollo con lana pura de oveja."
+  },
+  {
+    "id": 4,
+    "nombre": "Mate de calabaza grabado",
+    "categoria": "Bazar",
+    "precio": 14000,
+    "descripcion": "Mate de calabaza curada con virola de alpaca y grabado artesanal."
+  },
+  {
+    "id": 5,
+    "nombre": "Tabla para asado de algarrobo",
+    "categoria": "Madera",
+    "precio": 26500,
+    "descripcion": "Tabla tallada en madera masiva de algarrobo curada con aceites naturales."
+  },
+  {
+    "id": 6,
+    "nombre": "Lámpara de mimbre",
+    "categoria": "Decoración",
+    "precio": 32000,
+    "descripcion": "Pantalla para lámpara tejida a mano con varillas de mimbre seleccionado."
+  },
+  {
+    "id": 7,
+    "nombre": "Cinto de cuero crudo",
+    "categoria": "Marroquinería",
+    "precio": 21000,
+    "descripcion": "Cinturón de cuero vacuno curtido al vegetal con hebilla artesanal."
+  }
+]

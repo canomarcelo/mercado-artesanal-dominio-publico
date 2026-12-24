@@ -1,0 +1,82 @@
+<header class="cabecera-pagina">
+    <div>
+        <p class="etiqueta">CATÁLOGO</p>
+        <h1>
+            <%= titulo %>
+        </h1>
+    </div>
+    <% if (usuario) { %>
+        <a class="boton" href="/productos/nuevo">Agregar producto</a>
+        <% } %>
+</header>
+<form action="/productos" method="get" class="filtros-productos" aria-label="Consultar productos">
+    <div class="campo-filtro">
+        <label for="q">Buscar por nombre</label>
+        <input id="q" name="q" value="<%= criterios.q %>" maxlength="60">
+    </div>
+    <div class="campo-filtro">
+        <label for="categoria">Categoría</label>
+        <input id="categoria" name="categoria" value="<%= criterios.categoria %>" maxlength="80"
+            list="opciones-filtro">
+        <datalist id="opciones-filtro">
+            <option value="Cerámica"></option>
+            <option value="Textiles"></option>
+        </datalist>
+    </div>
+    <div class="campo-filtro">
+        <label for="orden">Ordenar por</label>
+        <select id="orden" name="orden">
+            <option value="nombre" <%= criterios.orden === "nombre" ? "selected" : "" %>>Nombre</option>
+            <option value="precio-asc" <%= criterios.orden === "precio-asc" ? "selected" : "" %>>Precio de menor a
+                mayor</option>
+            <option value="precio-desc" <%= criterios.orden === "precio-desc" ? "selected" : "" %>>Precio de mayor a
+                menor</option>
+        </select>
+    </div>
+    <div class="campo-filtro">
+        <label for="limite">Resultados por página (1 a 20)</label>
+        <input id="limite" name="limite" type="number" min="1" max="20" value="<%= criterios.limite %>">
+    </div>
+    <div class="acciones-filtros">
+        <button type="submit">Buscar</button>
+        <a class="limpiar-filtros" href="/productos">Limpiar criterios</a>
+    </div>
+</form>
+<p>Total de coincidencias: <%= resultado.total %>
+</p>
+<% if (productos.length===0) { %>
+    <% if (resultado.total===0) { %>
+        <p>No hay coincidencias para estos criterios.</p>
+        <% } else { %>
+            <p>Esta página no tiene resultados. La consulta sí tiene coincidencias.</p>
+            <a href="<%= enlacePagina(1) %>">Volver a la primera página</a>
+            <% } %>
+                <% } else { %>
+                    <section class="grilla" aria-label="Productos disponibles">
+                        <% productos.forEach((producto)=> { %>
+                            <article class="tarjeta">
+                                <p class="etiqueta">
+                                    <%= producto.categoria %>
+                                </p>
+                                <h2>
+                                    <%= producto.nombre %>
+                                </h2>
+                                <p class="precio">$<%= producto.precio.toLocaleString("es-AR") %>
+                                </p>
+                                <a href="/productos/<%= producto.id %>">Ver detalle</a>
+                            </article>
+                            <% }) %>
+                    </section>
+                    <% } %>
+                        <% if (resultado.paginas> 0 && resultado.pagina <= resultado.paginas) { %>
+                                <nav class="paginacion" aria-label="Páginas de resultados">
+                                    <p>Página <%= resultado.pagina %> de <%= resultado.paginas %>
+                                    </p>
+                                    <% if (resultado.pagina> 1) { %>
+                                        <a href="<%= enlacePagina(resultado.pagina - 1) %>">Anterior</a>
+                                        <% } %>
+                                            <% if (resultado.pagina < resultado.paginas) { %>
+                                                <a href="<%= enlacePagina(resultado.pagina + 1) %>">Siguiente</a>
+                                                <% } %>
+                                </nav>
+                                <% } %>
