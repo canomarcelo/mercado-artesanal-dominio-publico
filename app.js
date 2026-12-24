@@ -1,16 +1,16 @@
 const express = require("express");
 const ejs = require("ejs");
-const { conectarBaseDatos } = require("./config/base-datos");
-const { Usuario } = require("./modelos/usuario");
-const { crearServicioProductosMongo, } = require("./servicios/productos-mongo");
-const { crearApp } = require("./crear-app");
+const { conectarBaseDatos } = require("./src/config/base-datos");
+const { Usuario } = require("./src/modelos/usuario");
+const { CrearServicioProductosMongo, } = require("./src/servicios/productos-mongo");
+const { crearApp } = require("./src/crear-app");
 const entrada = express();
 let preparacion;
 
 async function prepararAplicacion() {
   await conectarBaseDatos();
   await Usuario.init();
-  const app = crearApp({ servicioProductos: crearServicioProductosMongo(), formatoRegistro: "combined", });
+  const app = crearApp({ servicioProductos: CrearServicioProductosMongo(), formatoRegistro: "combined", });
   app.engine("ejs", ejs.renderFile);
   app.set("trust proxy", 1);
   return app;
