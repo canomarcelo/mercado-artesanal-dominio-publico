@@ -3,7 +3,7 @@ const ejs = require("ejs");
 const { conectarBaseDatos } = require("./config/base-datos");
 const { Usuario } = require("./modelos/usuario");
 const { crearServicioProductosMongo, } = require("./servicios/productos-mongo");
-const { crearApp } = require("./app");
+const { crearApp } = require("./crear-app");
 const entrada = express();
 let preparacion;
 
